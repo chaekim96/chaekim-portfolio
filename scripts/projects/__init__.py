@@ -40,7 +40,7 @@ COLLEGE = ["iu-study-assistant", "alab", "luc", "ptm", "coursera"]
 
 # Pages with no card of their own. DOCUMENTS follow the page they belong to in llms.txt.
 DOCUMENTS = {"mirrorme": ["mirrorme-tech-pack"]}
-SITE_PAGES = ["decisions", "portfolio", "personal-brand", "build-marks"]  # "How this site is made" in llms.txt
+SITE_PAGES = ["decisions", "learnings", "portfolio", "personal-brand", "build-marks"]  # "How this site is made" in llms.txt
 
 
 def _load(slug):

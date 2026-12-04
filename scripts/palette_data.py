@@ -24,6 +24,7 @@ TABS = [
 KEY_PAGES = [
     ("Home", "/", "Pages", "", "chae kim portfolio"),
     ("How I decide", "/projects/decisions", "Pages", "Decision log", "decisions options choices log"),
+    ("Learnings", "/projects/learnings", "Pages", "Lessons", "learnings lessons mistakes rules"),
     ("Writing and reading list", "/reading", "Pages", "", "essays articles reading"),
     ("Resume (PDF)", "/assets/pdf/chae-kim-resume.pdf", "Pages", "PDF", "resume cv"),
 ]
