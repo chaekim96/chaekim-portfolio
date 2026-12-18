@@ -10,6 +10,7 @@ Each file sets PROJECT, a dict with slug and any of:
                                            home stage to keep, case-page tint, document links
   kicker, heading, desc, tldr, ...         case-study copy. A project with a kicker gets a generated
                                            page from build-cases.py; see REQUIRED and SECTIONS there
+  sections                                 [(id, label, html), ...] to replace the standard sections
 
 The build scripts read everything from here, so nothing about a project is typed twice.
 """
@@ -40,7 +41,7 @@ COLLEGE = ["iu-study-assistant", "alab", "luc", "ptm", "coursera"]
 
 # Pages with no card of their own. DOCUMENTS follow the page they belong to in llms.txt.
 DOCUMENTS = {"mirrorme": ["mirrorme-tech-pack"]}
-SITE_PAGES = ["decisions", "learnings", "portfolio", "personal-brand", "build-marks"]  # "How this site is made" in llms.txt
+SITE_PAGES = ["decisions", "learnings", "how-i-build-agents", "portfolio", "personal-brand", "build-marks"]  # "How this site is made" in llms.txt
 
 
 def _load(slug):
