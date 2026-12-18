@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/v-stamp.css?v=c78440b2">
-  <link rel="stylesheet" href="/assets/css/case-stamp.css?v=7d651fed">
+  <link rel="stylesheet" href="/assets/css/case-stamp.css?v=3a38a773">
   <script src="/assets/js/liquid-glass.js?v=c955eb8a" defer></script>
   <script>try { var t = localStorage.getItem('ck-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} document.documentElement.classList.add('js'); try { if (!sessionStorage.getItem('ck-seal')) { sessionStorage.setItem('ck-seal', '1'); document.documentElement.classList.add('seal-stamp'); } } catch (e) {}</script>
   <script type="application/ld+json">
@@ -87,51 +87,63 @@
 
     <section class="wrap case-body">
       <nav class="toc" aria-label="On this page">
-        <a href="#problem">The problem</a>
-        <a href="#requirements">Product requirements</a>
-        <a href="#did">What I did</a>
-        <a href="#results">Results</a>
-        <a href="#milestones">Milestones and next steps</a>
-        <a href="#iterations">Iterations and decisions</a>
+        <a href="#assignment">The assignment</a>
+        <a href="#success">What counts as done</a>
+        <a href="#stack">The stack</a>
+        <a href="#data">Environment and data</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#failures">What failed, and why</a>
+        <a href="#fixes">Fixes, by layer</a>
+        <a href="#cost">Cost and time</a>
+        <a href="#limits">Limits and what's next</a>
         <a href="#forks">Calls I made, and what I passed on</a>
-        <a href="#differently">What I'd do differently</a>
         <a href="#artifacts">Artifacts</a>
       </nav>
       <article class="prose">
-        <h2 id="problem">The problem</h2>
-        <p>Nobody can read 660,000 reviews. A model can label them, but its answer is only useful if it is affordable, checked, and every number traces back to a real review.</p>
-        <h2 id="requirements">Product requirements</h2>
+        <h2 id="assignment">The assignment</h2>
+        <p>Nobody can read 660,000 reviews, but someone still has to decide what to fix. The question I gave the pipeline is the one a product lead would give an analyst: should next quarter's effort go to access, usability, playback, or billing and support?</p>
+        <p>Finished work is a ranked answer, a memo that weighs all four options, and a way to trace any number back to a real review.</p>
+        <p>This page follows the nine sections I use in <a href="/projects/how-i-build-agents">How I build and evaluate agents</a>.</p>
+        <h2 id="success">What counts as done</h2>
         <ul>
-          <li>Answer one product question: should next quarter's effort go to access, usability, playback, or billing and support?</li>
-          <li>Account for every input review, declare the classification scope, and keep the run within a $10 API budget.</li>
-          <li>Trace recommendations to claims and individual reviews, validate model outputs, and resume interrupted work without re-labeling completed records.</li>
-          <li>Show sample coverage, human-label agreement, and unresolved failures alongside the dashboard's recommendation.</li>
+          <li>Every one of the 660,622 input reviews is accounted for, with none missing or duplicated.</li>
+          <li>The sample is declared, and API spend stays under $10.</li>
+          <li>Every label uses an allowed value, and its evidence quote is the review's exact words.</li>
+          <li>Every number in the memo matches a saved calculation and cites its source. Code rejects the memo if one doesn't.</li>
+          <li>The ranking can be recomputed from saved files and comes out identical.</li>
         </ul>
-        <h2 id="did">What I did</h2>
+        <h2 id="stack">The stack</h2>
+        <div class="tablewrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What it is here</th></tr></thead><tbody><tr><th scope="row">Product</th><td data-k="What it is here">A memo with a recommendation, and a public dashboard that goes from the ranking down to a single review.</td></tr><tr><th scope="row">Harness</th><td data-k="What it is here">Six stages with saved handoffs: prepare, label, verify, group, rank, write. Around them, a cache so each distinct text is labeled once, a spend limit checked before every call, retries, and a way to stop and resume.</td></tr><tr><th scope="row">Models</th><td data-k="What it is here">GPT-6 Luna labels reviews and names issues. Claude Haiku 4.5 checks a sample. Claude Sonnet 5.5 takes the longest reviews and writes the memo.</td></tr><tr><th scope="row">Evaluation</th><td data-k="What it is here">A blind second model, planted errors, prompt-injection reviews, and 50 labels I made by hand.</td></tr></tbody></table></div>
+        <p>Models only read and write language. Code does all the counting, ranking and arithmetic.</p>
+        <h2 id="data">Environment and data</h2>
+        <p>The input is one file of Google Play reviews from May 2022 to November 2023, checked against the course's own checksum. The pipeline labels a declared sample of 100,000 nonempty reviews, which is 78,220 distinct texts.</p>
+        <p>The model that writes the memo never sees the raw file. It gets the totals, the top 12 issues and 12 quotes.</p>
+        <h2 id="evaluation">Evaluation</h2>
+        <div class="results"><div><b>84.4%</b><span>topic agreement with a blind second model, 781 reviews</span></div><div><b>42%</b><span>topic agreement with my 50 hand labels</span></div><div><b>20 / 20</b><span>planted wrong labels caught</span></div><div><b>5 / 5</b><span>prompt injections resisted</span></div></div>
+        <p>On intent, the second model agreed 91.0% of the time and my labels 80%. On severity within one point, it was 98.9% and 94%. The ranking recomputed identically, and the live dashboard matched the saved files.</p>
+        <h2 id="failures">What failed, and why</h2>
         <ul>
-          <li>Accounted for all 660,622 reviews in code before any model saw them, matching the course's own checksum.</li>
-          <li>Labeled a declared 100,000-review sample with a small, cheap model, 50 reviews per request, with a cache so each distinct text is labeled once.</li>
-          <li>Had a different model check a blind 1% sample, and tested that checker with 20 planted wrong labels and 5 prompt-injection reviews.</li>
-          <li>Hand-labeled 50 reviews myself and compared them to the model, field by field.</li>
-          <li>Grouped complaints into issues, ranked four business areas by severity, and wrote a memo where every number cites a claim and a review.</li>
-          <li>Shipped a public dashboard backed by a database and an API, so anyone can follow the ranking down to a single review.</li>
+          <li><b>The 42% was mostly me.</b> I later reread all 29 topic disagreements. By my reading, the model had followed the label guide on about 25 of them and my hand labels hadn't. Thirteen were general reviews like "Excellent" that I filed under usability and the guide files under other.</li>
+          <li><b>Cautious at the top.</b> The three reviews I scored as severity 5 got a 2, a 3 and a 4 from the model.</li>
+          <li><b>Slogans read as complaints.</b> Of the nine reviews I marked unclear, the model caught four.</li>
+          <li><b>Quotes that were almost right.</b> 64 reviews in the sample were set aside, 60 of them because the model's quote wasn't an exact match for the review.</li>
         </ul>
-        <h2 id="results">Results</h2>
-        <div class="results"><div><b>$4.36</b><span>API spend within the declared 100,000-review scope</span></div><div><b>20 / 20</b><span>planted wrong labels caught</span></div><div><b>5 / 5</b><span>prompt injections resisted</span></div><div><b>35.5%</b><span>of sample complaint severity is usability</span></div></div>
-        <p>All 660,622 input reviews were accounted for. Within the declared 100,000-review scope, 99,936 were validly classified and 64 were quarantined. The recommendation applies to that sample: prioritize usability, ahead of billing and support at 19.1%.</p>
-        <h2 id="milestones">Milestones and next steps</h2>
-        <ul>
-          <li><b>Completed:</b> full input accounting, a declared sample, a cold/warm cost pilot, and an interrupt-and-resume demonstration.</li>
-          <li><b>Completed:</b> a blind model verification sample, 50 human labels, reproducible ranking, and a dashboard backed by an API and database.</li>
-          <li><b>Next, not completed:</b> more human labels and a run over every nonempty review. The $25 to $48 full-run cost is an estimate, not measured spend.</li>
-        </ul>
-        <h2 id="iterations">Iterations and decisions</h2>
-        <ul>
-          <li><b>Grouping:</b> long literal phrases left about 56% of complaints in catch-all issues. Short stems, spelling variants, and word-start matching reduced that share to 45.1%.</li>
-          <li><b>Recovery:</b> re-queue transport failures separately from invalid labels, then resume with a shared rate limiter. The resumed run recorded no transport failures.</li>
-          <li><b>Caching:</b> make the memo's evidence pack deterministic so the warm 100-review pilot reuses all results, makes zero model calls, and costs $0.00.</li>
-        </ul>
+        <p>That first finding became its own project, <a href="/projects/review-labeler">Review Labeler</a>: a clearer guide and a fresh set of labels before judging any model.</p>
+        <h2 id="fixes">Fixes, by layer</h2>
+        <div class="tablewrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What I changed</th><th scope="col">What happened</th></tr></thead><tbody><tr><th scope="row">Model</th><td data-k="What I changed">Compared four setups on 94 reviews, with the selection rule written down first.</td><td data-k="What happened">Picked the one with the best topic agreement, at about a thirtieth of Sonnet's cost.</td></tr><tr><th scope="row">Harness</th><td data-k="What I changed">Asked for short word stems when grouping complaints, and matched only at the start of a word. Before that, "ads" matched "downloads".</td><td data-k="What happened">Complaints stuck in catch-all issues fell from about 56% to 45.1%.</td></tr><tr><th scope="row">Harness</th><td data-k="What I changed">Put rate-limited requests back in the queue, separate from bad labels, and shared one rate limiter.</td><td data-k="What happened">The resumed run had no transport failures.</td></tr><tr><th scope="row">Harness</th><td data-k="What I changed">Made the memo's evidence identical from run to run, so saved results could be reused.</td><td data-k="What happened">Repeating the 100-review pilot made no model calls and cost $0.00.</td></tr></tbody></table></div>
         <p><a href="https://github.com/chaekim96/spotify-review-triage/blob/main/DECISIONS.md" target="_blank" rel="noopener">Decision log ↗</a> · <a href="https://github.com/chaekim96/spotify-review-triage/blob/main/evals/golden/golden_eval.md" target="_blank" rel="noopener">Human evaluation ↗</a> · <a href="https://github.com/chaekim96/spotify-review-triage/releases/tag/resume-demo-2026-10-20" target="_blank" rel="noopener">Resume demonstration ↗</a></p>
+        <h2 id="cost">Cost and time</h2>
+        <div class="results"><div><b>$4.36</b><span>API spend for the 100,000-review sample</span></div><div><b>~$0.04</b><span>per 1,000 reviews</span></div><div><b>21,780</b><span>reviews labeled from the cache, at no cost</span></div><div><b>3.2 h</b><span>of run time</span></div></div>
+        <p>Labeling took $3.84 of the spend, checking $0.43, the memo $0.07 and grouping $0.02. The time was mostly waiting: my account allowed 10 requests a minute.</p>
+        <h2 id="limits">Limits and what's next</h2>
+        <p>The answer is usability, at 35.5% of complaint severity in the sample, ahead of billing and support at 19.1%. These limits come with it:</p>
+        <ul>
+          <li><b>Coverage:</b> 99,936 of 660,609 nonempty reviews are labeled, about 15%. A full run would cost an estimated $25 to $48.</li>
+          <li><b>Human labels:</b> only 50, and many of them broke the guide. The answer leans on the model and its checker.</li>
+          <li><b>Who writes reviews:</b> people who choose to. Saying "I'm cancelling" isn't the same as cancelling.</li>
+          <li><b>Next:</b> relabel the 50 with the new guide, accept quotes that differ only in case or spacing, then label every review.</li>
+        </ul>
+        <p>If I did it again, I'd label more reviews by hand early, and check my own labels against the guide before comparing any model to them.</p>
         <h2 id="forks">Calls I made, and what I passed on</h2>
         <div class="forks">
         <article class="fork">
@@ -146,8 +158,6 @@
         </article>
         </div>
         <p><a href="/projects/decisions">See every option I weighed, across all my projects</a></p>
-        <h2 id="differently">What I'd do differently</h2>
-        <p>Get more human labels in early. Only 50 labels are mine, and the model matched me on topic 42% of the time, so the answer leans on the model and its checker. A larger run would increase coverage; it would not by itself resolve the labeling uncertainty.</p>
         <h2 id="artifacts">Artifacts</h2>
         <p><a href="https://spotify-review-triage.vercel.app" target="_blank" rel="noopener">Open the dashboard ↗</a> · <a href="https://github.com/chaekim96/spotify-review-triage" target="_blank" rel="noopener">Source and evidence on GitHub ↗</a></p>
         <div class="artifacts"><figure><img src="/assets/img/spotify-review-triage/spotify-alternatives.webp" alt="The memo weighs every alternative: billing and support, playback, and access, each with its evidence and review links." loading="lazy"><figcaption>The memo weighs every alternative: billing and support, playback, and access, each with its evidence and review links.</figcaption></figure></div>

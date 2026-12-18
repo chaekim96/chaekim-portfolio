@@ -101,6 +101,8 @@ SECTIONS = (("problem", "The problem"), ("requirements", "Product requirements")
             ("milestones", "Milestones and next steps"), ("iterations", "Iterations and decisions"),
             ("forks", "Calls I made, and what I passed on"),
             ("differently", "What I'd do differently"), ("artifacts", "Artifacts"))
+# A case can bring its own sections instead: sections=[(id, label, html), ...]. The forks and artifacts still follow them.
+OWN_SECTIONS_REPLACE = {"problem", "requirements", "did", "results", "milestones", "iterations", "differently"}
 REQUIRED = ("slug", "title", "kicker", "heading", "desc", "tldr", "role", "team", "timeline",
             "cover", "problem", "did", "results")
 DEFAULTS = dict(badge="", cover_class="", differently="", artifacts="",
@@ -211,8 +213,11 @@ def validate(cases):
     dupes = {s for s in slugs if slugs.count(s) > 1}
     assert not dupes, f"duplicate slugs: {dupes}"
     for c in cases:
-        missing = [k for k in REQUIRED if k not in c]
+        own = OWN_SECTIONS_REPLACE if "sections" in c else set()
+        missing = [k for k in REQUIRED if k not in c and k not in own]
         assert not missing, f"{c.get('slug', '?')}: missing {missing}"
+        unused = sorted(k for k in own if k in c)
+        assert not unused, f"{c['slug']}: has its own sections, so {unused} would never show"
     # a decision whose project name matches no case would silently never show up: name the ones that are allowed to
     titles = {c["title"] for c in cases} | {"This site", "Build marks"}
     stray = {d["project"] for d in _load_sibling("build-decisions.py", "build_decisions").DECISIONS} - titles
@@ -220,9 +225,11 @@ def validate(cases):
 
 
 def render_sections(c):
-    present = [(k, label) for k, label in SECTIONS if c[k].strip()]
-    toc = "\n".join(f'        <a href="#{k}">{label}</a>' for k, label in present)
-    body = "\n".join(f'        <h2 id="{k}">{label}</h2>\n{c[k]}' for k, label in present)
+    own = c.get("sections", [])
+    shown = [(k, label, c[k]) for k, label in SECTIONS if not (own and k in OWN_SECTIONS_REPLACE)]
+    present = [(k, label, body) for k, label, body in [*own, *shown] if body.strip()]
+    toc = "\n".join(f'        <a href="#{k}">{label}</a>' for k, label, _b in present)
+    body = "\n".join(f'        <h2 id="{k}">{label}</h2>\n{b}' for k, label, b in present)
     return toc, body
 
 

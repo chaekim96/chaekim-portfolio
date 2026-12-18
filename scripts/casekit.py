@@ -30,3 +30,9 @@ def links(*pairs):
 
 def cover(src, alt, w=960, h=600):
     return f'<img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}">'
+
+def table(head, *rows):
+    """A small comparison table. The first cell of each row is its label. Rows stack on phones."""
+    th = "".join(f'<th scope="col">{h}</th>' for h in head)
+    tr = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f'<td data-k="{html.escape(h)}">{c}</td>' for h, c in zip(head[1:], r[1:])) + "</tr>" for r in rows)
+    return f'        <div class="tablewrap"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
