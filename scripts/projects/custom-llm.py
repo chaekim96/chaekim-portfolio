@@ -10,7 +10,7 @@ PROJECT = dict(slug="custom-llm", title="Custom LLM",
   problem=paras("It's hard to build intuition for language models when the ones you use have billions of parameters. A model small enough to train in seconds makes every step visible: tokens, vectors, probabilities, and updates."),
   did=bullets(
     "Predicted each result in writing before every run, then compared.",
-    "Wrote 355 new teaching passages on tense and agreement, opposites, and spatial relations, without reading the test items.",
+    "Drafted 355 new teaching passages with Claude on tense and agreement, opposites, and spatial relations, working from the category names and unknown-word counts, never the test items.",
     "Trained two experiments with identical settings: 3,000 steps at a learning rate of 0.001, on a laptop CPU.",
     "Traced one token all the way through: word to ID to vector to probability to gradient to update.",
     "Built a small chat interface and was clear about what it is: a sentence continuer, not a chatbot.",

@@ -31,12 +31,12 @@ PROJECT = dict(slug="voiceprompter", title="VoicePrompter",
     "<b>Keeping up with speech:</b> restart recognition about every 50 seconds and carry alignment context across sessions.",
     "<b>Avoiding false jumps:</b> use fuzzy matching, a local search window, and stronger confirmation for larger moves.",
     "<b>Learning the protection boundary:</b> the API tests showed why a hide hotkey is still necessary, even when the normal capture path hides the overlay.",
-  ) + "\n" + links(("Requirements and limitations", "https://github.com/chaekim96/VoicePrompter/blob/main/README.md"), ("Capture-test evidence", "https://github.com/chaekim96/VoicePrompter/blob/main/ProtectionTest/RESULTS.md")),
+  ) + "\n" + links(("Requirements and limitations", "https://github.com/chaekim96/voiceprompter/blob/main/README.md"), ("Capture-test evidence", "https://github.com/chaekim96/voiceprompter/blob/main/ProtectionTest/RESULTS.md")),
   differently=paras("Measure latency from the start. The speech recognizer dominates the delay, and I built the latency test only after the app worked. A full, uninterrupted latency run is still on my list."),
   artifacts=links(("Source on GitHub", "https://github.com/chaekim96/VoicePrompter"), ("Essay: What\u2019s the Point of Preinstalled Apps?", "/projects/preinstalled-apps")) + "\n" + artifact_grid(("/assets/img/voiceprompter/vp-main.jpg", "The main window while listening: status, position in the script, and prompter settings."), ("/assets/img/voiceprompter/vp-prompter.jpg", "The prompter further in. Read text dims and the current word turns gold. Captured with protection off.")),
   card=r"""
           <div class="stage" style="--g: var(--g-mobility)"><div class="art fill"><img src="/assets/img/voiceprompter/voiceprompter.jpg" alt="VoicePrompter listening at word 108 of 139, with the prompter highlighting the spoken word" width="800" height="600" loading="lazy"></div><span class="pill">VoicePrompter <em>macOS</em></span></div>
           <h3 class="w-title">Reading your notes on a call without anyone seeing them.</h3>
-          <p class="meta">A teleprompter that scrolls as you speak and stays out of Zoom, Meet, and screenshots.</p>
+          <p class="meta">A teleprompter that scrolls as you speak and hides from screenshots and modern screen capture.</p>
 """,
 )
