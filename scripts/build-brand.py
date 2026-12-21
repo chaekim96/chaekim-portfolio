@@ -115,7 +115,7 @@ def section_palette():
         <h2 id="palette">Palette: one color per build.</h2>
         <p>Every build gets one base color, and no two builds share one. These are the bases.</p>
         <div class="palgrid">{rows}</div>
-        <div class="callout"><span class="ico">📌</span><div><p><strong>The dark-tile rule:</strong> one color means a lit tile. Many colors means a dark tile. Palette Generator, Anatomy of a Website and Arcade use several colors, so they sit on a near-black tile and keep their own colors.</p></div></div>
+        <div class="callout"><span class="ico">📌</span><div><p><strong>The dark-tile rule:</strong> one color means a lit tile. Many colors means a dark tile. Color Palette Generator, Anatomy of a Website and Arcade use several colors, so they sit on a near-black tile and keep their own colors.</p></div></div>
         <div class="row row--tiles">{"".join(tile(s, 56) for s in DARK_TILES)}</div>'''
 
 

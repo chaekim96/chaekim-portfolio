@@ -21,6 +21,6 @@ PROJECT = dict(slug="token-fuel", title="Token-Fuel",
   card=r"""
           <div class="stage" style="--g: var(--g-tri)"><div class="art fill"><img src="/assets/img/token-fuel/token-fuel.jpg" alt="Token-Fuel in the menu bar at 67%, and its floating window: Good, 668.5k of 1M left, about 46 turns" width="800" height="600" loading="lazy"></div><span class="pill">Token-Fuel <em>macOS</em></span></div>
           <h3 class="w-title">Seeing how much context is left before a session runs out.</h3>
-          <p class="meta">A floating gauge on the Claude window and a CLI status line for Claude Code and Codex.</p>
+          <p class="meta">A menu-bar fuel gauge and floating window that show how much context is left in Claude Code and Codex.</p>
 """,
 )
