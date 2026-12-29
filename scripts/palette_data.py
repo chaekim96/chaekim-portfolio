@@ -18,6 +18,7 @@ TITLE_TAIL = " · Chae Kim - Portfolio"
 TABS = [
     ("Builds", "/#builds", "Tabs", "Home", "projects products tools mods coursework"),
     ("Work", "/#work", "Tabs", "Home", "experience lucent ey tritooling mirrorme"),
+    ("Everything", "/#everything", "Tabs", "Home", "all projects list search filter index"),
     ("Writing", "/#writing", "Tabs", "Home", "essays reading list articles"),
     ("About", "/#about", "Tabs", "Home", "bio experience contact"),
 ]
