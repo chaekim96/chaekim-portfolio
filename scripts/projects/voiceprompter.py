@@ -37,6 +37,6 @@ PROJECT = dict(slug="voiceprompter", title="VoicePrompter",
   card=r"""
           <div class="stage" style="--g: var(--g-mobility)"><div class="art fill"><img src="/assets/img/voiceprompter/voiceprompter.jpg" alt="VoicePrompter listening at word 108 of 139, with the prompter highlighting the spoken word" width="800" height="600" loading="lazy"></div><span class="pill">VoicePrompter <em>macOS</em></span></div>
           <h3 class="w-title">Reading your notes on a call without anyone seeing them.</h3>
-          <p class="meta">A teleprompter that scrolls as you speak and stays out of Zoom, Meet, and screenshots.</p>
+          <p class="meta">A teleprompter that scrolls as you speak and hides from screenshots and modern screen capture.</p>
 """,
 )

@@ -220,16 +220,16 @@ DECISIONS = [
         opt("A recommender", "A popularity baseline, then a model that learns from past choices, measured against it."),
         opt("A/B test simulator with an AI analyst", "Fake experiments with known effects, and an LLM write-up checked for planted mistakes."),
     ], link=("/projects/review-labeler", "Review Labeler")),
-    D("products", "Oct 2026", "Palette Generator", "Where should the weekly trend scan read brand colors from?", [
+    D("products", "Oct 2026", "Color Palette Generator", "Where should the weekly trend scan read brand colors from?", [
         opt("Startup lists", "New Product Hunt launches plus a curated list. Needs an API token.", rec=True),
         opt("A curated list only", "Hand-picked sites kept in the repo. No token; \"latest\" means the sites we add.", chosen=True),
         opt("Design galleries", "The most designed sites, but their terms prohibit scraping."),
-    ], link=("/projects/palette-generator", "Palette Generator")),
-    D("products", "Oct 2026", "Palette Generator", "How should Explore show each scanned site?", [
+    ], link=("/projects/palette-generator", "Color Palette Generator")),
+    D("products", "Oct 2026", "Color Palette Generator", "How should Explore show each scanned site?", [
         opt("Name and palette", "Company name, its palette, and a link. No screenshots or logos.", chosen=True, rec=True),
         opt("Palette only", "Anonymous palettes by mood and industry. Safer, less interesting."),
     ]),
-    D("products", "Oct 2026", "Palette Generator", "How often should the trends refresh?", [
+    D("products", "Oct 2026", "Color Palette Generator", "How often should the trends refresh?", [
         opt("Weekly", "Current enough; about 150 site visits a week.", chosen=True, rec=True),
         opt("Daily", "Fresher, but brand colors rarely change daily, and it means 7x the deploys."),
         opt("Manual", "Only when I ask."),

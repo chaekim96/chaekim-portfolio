@@ -26,7 +26,7 @@ SOURCES = {
     "review-labeler": ("Review Labeler", "/projects/review-labeler"),
     "portfolio": ("This portfolio", "/projects/portfolio"),
     "build-marks": ("Build marks", "/projects/build-marks"),
-    "fafo": ("FaFo", None),
+    "fafo": ("FaFo (now Lucent)", "/projects/lucent"),
 }
 
 
