@@ -17,6 +17,7 @@ TITLE_TAIL = " · Chae Kim - Portfolio"
 # The home tabs and a few key pages that are not case studies. (title, url, group, hint, keywords)
 TABS = [
     ("Builds", "/#builds", "Tabs", "Home", "projects products tools mods coursework"),
+    ("Games", "/#games", "Tabs", "Home", "mirrorme typerace card game typing race"),
     ("Work", "/#work", "Tabs", "Home", "experience lucent ey tritooling mirrorme"),
     ("Everything", "/#everything", "Tabs", "Home", "all projects list search filter index"),
     ("Writing", "/#writing", "Tabs", "Home", "essays reading list articles"),

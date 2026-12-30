@@ -749,6 +749,11 @@ html:has(.palette[open]){overflow:hidden}
 .pick__r{font-weight:500;font-size:15px}
 .pick .live-link{min-height:44px;margin-top:auto;padding-inline:16px;font-size:14px}
 .pick .meta{margin-bottom:4px}
+.picks--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.picks--two .pick:first-child{grid-column:auto}
+.pick__pic--fan{display:flex;justify-content:center;align-items:flex-start;padding-top:24px}
+.pick__pic--fan img{flex:none;width:auto;height:112%;border-radius:12px;box-shadow:0 14px 28px -14px rgba(0,0,0,.45);transform:rotate(-7deg)}
+.pick__pic--fan img+img{margin-left:-28px;transform:translateY(8px) rotate(8deg)}
 .topics{margin-top:clamp(64px,8vw,112px)}
 .topics__h+.meta{margin:12px 0 clamp(24px,3vw,36px);font-size:16px}
 .topic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(28px,6vw,88px);padding-block:clamp(28px,3.6vw,46px);border-top:1px solid var(--line)}
@@ -814,5 +819,10 @@ html:has(.palette[open]){overflow:hidden}
   .notes{padding-block:16px}
   .pick__pic{height:168px;padding:16px 16px 0}
   .pick__t{padding:16px 18px 18px}
+  #games.sec{padding-block:26px}
+  .picks--two .pick__pic{height:122px;padding-top:12px}
+  .picks--two .pick__pic--fan{padding-top:14px}
+  .picks--two .pick__t{gap:6px;padding:12px 16px 14px}
+  .picks--two h3{font-size:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){.pick:hover,.pick:focus-within{transform:none}}
